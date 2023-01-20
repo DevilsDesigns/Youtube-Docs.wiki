@@ -149,7 +149,7 @@ flush privileges;
 3. `./caddy run --config Caddy`
 4. **Accept both permissions if a windows Pops up**
 
-### TROUBLESHOOTING
+#### Troubleshooting
 **IF ITS NOT LOADING**
 #### Allow App Through Advanced Firwall
 1. Go to Control Panel
