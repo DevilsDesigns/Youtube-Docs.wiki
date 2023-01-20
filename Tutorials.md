@@ -2,11 +2,11 @@
 
 ## Windows
 
-## Wordpress Install on Windows
+### Wordpress Install on Windows
 
 [![How to Install Wordpress + Caddy Natively on Windows](https://img.youtube.com/vi/0A03C_NlMy0/0.jpg)](https://www.youtube.com/watch?v=0A03C_NlMy0)
 
-### Downloads
+#### Downloads
 
 [NSSM](https://nssm.cc/release/nssm-2.24.zip)
 
@@ -20,7 +20,7 @@
 [MariaDB](https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbTM1cS05N3cyNGhpNXV5Y0U3Q3hqN1VRSlJlQXxBQ3Jtc0tsOGFqa29zWHQwcnhFY3VldlMxWlNuM05JQ1JZR3owUHd5WUZHSXM2T0lDN3JiYy1pWTZtSUl6dnI0WU9veHFrOFZ0WVl6Y0NYc29qQ3E3Zm04ZHNVTXEybG10aUVwUHFQUTVxRjgwT2NTaXdWOEVmdw&q=https%3A%2F%2Fmariadb.org%2Fdownload%2F%3Ft%3Dmariadb%26p%3Dmariadb%26r%3D10.11.1%26os%3Dwindows%26cpu%3Dx86_64%26pkg%3Dmsi%26m%3Dacorn&v=0A03C_NlMy0)
 
 
-### Setting Up PHP 7.X
+#### Setting Up PHP 7.X
 
 1. Create a Directory in your C:\ for Tools IE. C:\Tools
 2. Create two subdirectories in Tools
@@ -81,7 +81,7 @@ extension=pdo_sqlite
 ```
 
 
-### Setting up PHP-CGI
+#### Setting up PHP-CGI
 
 1. Open up an Administrative Powershell.
 2. type inside that powershell `NSSM install PHP`
@@ -100,7 +100,7 @@ extension=pdo_sqlite
 5. Start the Service
    `nssm Start php`
 
-### MariaDB Setup
+#### MariaDB Setup
 
 
 *RUN THE GUI MSI Installer*
@@ -135,7 +135,7 @@ GRANT ALL ON *.* TO 'user'@'localhost';
 flush privileges;
 ```
 
-### Setting up Caddy
+#### Setting up Caddy
 
 **Caddyfile Download**
 
@@ -192,7 +192,7 @@ flush privileges;
 
 ![image](https://user-images.githubusercontent.com/35183970/213560483-4553e086-acef-46ae-8241-deb9c1a1f315.png)
 
-#### Checking Your Ports
+##### Checking Your Ports
 1. Go to https://portchecker.co/ and see if your port 443 and 80 are open.
 2. If they are not you need to make sure your router connected to your modem has those ports portforwarded for your computer hosting caddy.
 
