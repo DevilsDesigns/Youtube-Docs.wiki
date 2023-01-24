@@ -32,4 +32,6 @@
 
 [![How to Setup Nextcloud on Windows + Caddy Reverse Proxy](http://img.youtube.com/vi/hnhnISq73Pg/0.jpg)](http://www.youtube.com/watch?v=hnhnISq73Pg)
 
+### How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels
+
 [![How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels](http://img.youtube.com/vi/Hf9fnC6Zmbs/0.jpg)](http://www.youtube.com/watch?v=Hf9fnC6Zmbs)
