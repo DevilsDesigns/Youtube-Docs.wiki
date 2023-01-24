@@ -34,4 +34,4 @@
 
 ### How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels
 
-[![How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels](http://img.youtube.com/vi/Hf9fnC6Zmbs/0.jpg)](http://www.youtube.com/watch?v=Hf9fnC6Zmbs)
+[![How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels](http://img.youtube.com/vi/X9JcL796zUE/0.jpg)](http://www.youtube.com/watch?v=X9JcL796zUE)
