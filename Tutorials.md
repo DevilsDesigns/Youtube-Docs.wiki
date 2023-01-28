@@ -266,6 +266,10 @@ https://discord.gg/DtHUvGrp
 
 `wsl --set-default-version 2`
 
+9. Once that is done if it still has not updated to 2 run this command
+
+`wsl --update`
+
 
 ##### TroubleShooting Installing WSL2
 1. If your on Windows 10 and cannot enable or install WSL2 Use this installer
