@@ -276,7 +276,10 @@ https://discord.gg/DtHUvGrp
 
 [WSL2 Manual Install](https://www.catalog.update.microsoft.com/Search.aspx?q=KB4566116)
 
-2. 
+2.  If running the `wsl --set-default-version 2` then try to apply it directly to your linux. So if my install running the `wsl --list --verbose` it says the name add that in the code ie. Ubunut-22.04 
+
+`wsl --set-version Ubuntu-22.04 2`
+
 #### Installing and Setting up Docker-Desktop
 
 1. Download [Docker-Desktop](https://www.docker.com/products/docker-desktop/)
