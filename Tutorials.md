@@ -149,7 +149,7 @@ flush privileges;
 3. `./caddy run --config Caddy`
 4. **Accept both permissions if a windows Pops up**
 
-### WP Reverse Proxy with a Dynamic IP
+### WP Reverse Proxy with a Dynamic IP with CloudFlareDDNS
 
 **Downloads**
 
