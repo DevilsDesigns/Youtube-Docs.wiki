@@ -35,3 +35,6 @@
 ### How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels
 
 [![How to Reverse Proxy with a Dynamic IP using Cloudflare Tunnels](http://img.youtube.com/vi/X9JcL796zUE/0.jpg)](http://www.youtube.com/watch?v=X9JcL796zUE)
+
+### How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP
+[![How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP](http://img.youtube.com/vi/BrIpUpz9fTQ/0.jpg)](http://www.youtube.com/watch?v=BrIpUpz9fTQ)
