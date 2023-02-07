@@ -393,6 +393,24 @@ https://discord.gg/DtHUvGrp
 2. Click through the Installer
 3. Once installed Run the Docker-Desktop **(NOT IT MAY TAKE SOME TIME TO FIRST START DEPENDING ON YOUR HARDWARE)** 
 
+
+#### Extra Docker Setups Configs
+##### Limiting Dockers RAM Usage
+
+1. Navigate to `C:\Users\DESKTOP-USERNAME`
+2. Edit .wslconfig in any text editor
+
+add these line to it. This will limit it to 4GB you can set any number from 2GB-64GB
+
+```
+[wsl2]
+memory=4GB
+```
+3. Restart Docker and it should update to the correct limit.
+
+![image](https://user-images.githubusercontent.com/35183970/217377016-d8ecf6b4-5ddd-44c3-811b-64609d285ea6.png)
+
+
 #### Docker-Desktop Troubleshooting
 ##### Docker-Desktop Not Starting 
 1. If docker-desktop doesnt start after 10 Minutes ie. Showing the green background with the whale. Do these steps to fix it.
