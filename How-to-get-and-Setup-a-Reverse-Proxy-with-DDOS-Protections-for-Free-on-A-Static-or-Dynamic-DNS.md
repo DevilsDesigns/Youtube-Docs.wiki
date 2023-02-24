@@ -55,6 +55,42 @@ Endpoint =   [external home internet ip]:49312
 PersistentKeepalive = 25
 ```
 
+#### Installation of Wireguard on VPS
+
+1. Installation of Wireguard
+
+`sudo apt install wireguard`
+
+2. Get Your VPS's Wireguard Private Key
+
+`wg genkey | sudo tee /etc/wireguard/private.key`
+
+3. Make the private key executable
+
+`sudo chmod go= /etc/wireguard/private.key`
+
+4. Grab your VPS's Public key to input inside your windows wireguard
+
+`sudo cat /etc/wireguard/private.key | wg pubkey | sudo tee /etc/wireguard/public.key`
+
+5. Once you have setup Windows Wireguard Config and your Ubuntu Wireguard config run the start command for wireguard in your VPS
+
+`wg-quick up {interface name}`
+
+ie. `wg-quick up wg0`
+
+If you mess up your config you can delete and re-do the above command
+
+Delete the wireguard adapter (this will just delete the your original wireguard interface adapter in your network adapters they can always be re-added)
+
+Command to Delete wireguard interface:
+`sudo ip link delete {interface name}`
+
+IE. 
+
+`sudo ip link delete wg0`
+
+
 ### Caddy Setup
 
 1. Download Caddy
