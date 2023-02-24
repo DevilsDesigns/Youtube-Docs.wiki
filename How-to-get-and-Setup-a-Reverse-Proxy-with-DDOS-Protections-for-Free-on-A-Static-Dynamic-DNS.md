@@ -1,8 +1,11 @@
-How to Get and Setup Free Static IP on a Dynamic DNS for Reverse Proxying with DDOS Protection
+# How to get and Setup a Reverse Proxy with DDOS Protections for Free on A Static/Dynamic DNS
 
-Video
+## Video
 ### How to Get and Setup Free Static IP on a Dynamic DNS for Reverse Proxying with DDOS Protection
-[![How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP](http://img.youtube.com/vi/BrIpUpz9fTQ/0.jpg)](http://www.youtube.com/watch?v=BrIpUpz9fTQ)
+[![How to get and Setupa Reverse Proxy with DDOS Protections for Free on A Static/Dynamic DNS](http://img.youtube.com/vi/bHzgXFV1frU/0.jpg)](http://www.youtube.com/watch?v=bHzgXFV1frU)
+
+### How to use the Oracle Cloud free offer and create an Ubuntu Cloud VPS PC on Oracle Cloud using xRDP
+[![How to use the Oracle Cloud free offer and create an Ubuntu Cloud VPS PC on Oracle Cloud using xRDP](http://img.youtube.com/vi/NKc3k7xceT8/0.jpg)](http://www.youtube.com/watch?v=NKc3k7xceT8)
 
 ### Links:
 
