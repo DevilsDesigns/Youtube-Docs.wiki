@@ -1,5 +1,9 @@
 # How to get and Setup a Reverse Proxy with DDOS Protections for Free on A Static/Dynamic DNS
 
+**IMPORTANT NOTE:**
+
+**THIS IS NOT FOR BEGINNERS. I AM GOING TO TRY TO EXPLAIN THE PROCESS AS BEST AS I CAN BUT THIS IS PRETTY IN DEPTH PROCESS.**
+
 ## Video
 ### How to Get and Setup Free Static IP on a Dynamic DNS for Reverse Proxying with DDOS Protection
 [![How to get and Setupa Reverse Proxy with DDOS Protections for Free on A Static/Dynamic DNS](http://img.youtube.com/vi/bHzgXFV1frU/0.jpg)](http://www.youtube.com/watch?v=bHzgXFV1frU)
