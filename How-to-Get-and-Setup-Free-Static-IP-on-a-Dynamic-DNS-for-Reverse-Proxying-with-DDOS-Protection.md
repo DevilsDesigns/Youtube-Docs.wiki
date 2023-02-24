@@ -1,6 +1,8 @@
 How to Get and Setup Free Static IP on a Dynamic DNS for Reverse Proxying with DDOS Protection
 
 Video
+### How to Get and Setup Free Static IP on a Dynamic DNS for Reverse Proxying with DDOS Protection
+[![How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP](http://img.youtube.com/vi/BrIpUpz9fTQ/0.jpg)](http://www.youtube.com/watch?v=BrIpUpz9fTQ)
 
 ### Links:
 
