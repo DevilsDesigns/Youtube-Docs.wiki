@@ -1,1 +1,1 @@
-(Caddy Windows w/ Cloudflare & DUCKDNS Plugins)[https://github.com/DevilsDesigns/Youtube-Docs/blob/main/Caddy-Download/caddy.rar]
+[Caddy Windows w/ Cloudflare & DUCKDNS Plugins](https://github.com/DevilsDesigns/Youtube-Docs/blob/main/Caddy-Download/caddy.rar)
