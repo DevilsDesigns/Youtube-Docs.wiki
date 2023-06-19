@@ -587,6 +587,23 @@ If you are having issues with when you reboot  and it not saving your containers
 
 This should fix the issue.
 
+### Tailscale Commands for Exit Node
+
+Taiscale firewall and opening exit node commands
+
+Reference:
+https://tailscale.com/kb/1019/subnets/?tab=linux
+
+EXIT Node/Subnet Enable Command
+
+`sudo tailscale up --advertise-routes=192.168.1.0/24 --accept-routes --advertise-exit-node`
+
+Allowing ipv4 through exit node
+
+```echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf```
+
 #### Extra Advice
 
 I would Recommend You Install Windows Terminal its a good way to have all your VM's, Powershell, and CMD's all in one place
