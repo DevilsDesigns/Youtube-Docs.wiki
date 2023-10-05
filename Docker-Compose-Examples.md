@@ -74,3 +74,51 @@ services:
 ```
 
 Save as docker-compose.yml
+
+## Nextcloud
+
+```
+version: '3'
+services:
+  nextcloud:
+    image: linuxserver/nextcloud
+    container_name: nextcloud
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Chicago
+      - MYSQL_HOST=db
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=MYSQLPASS
+    volumes:
+#this is where your configs and all nextcloud system files are stored
+      - /c/tools/Nextcloud/config:/config
+#this is where you want your files stored on nextcloud
+      - /j/Nextcloud:/data
+    ports:
+      - 8989:80
+    deploy:
+      resources:
+        reservations:
+#only enable if you have a nvidia 1xxx or later and want to use it to transcode
+#          devices:
+#            - driver: nvidia
+#              count: 1
+#              capabilities: [gpu]
+    restart: unless-stopped
+
+  db:
+    image: mysql:latest
+    container_name: nextcloud-mysql
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      - MYSQL_ROOT_PASSWORD=MYSQLROOTPASS
+      - MYSQL_DATABASE=nextcloud1
+      - MYSQL_USER=nextcloud1
+      - MYSQL_PASSWORD=MYSQLPASS
+    volumes:
+      - /c/tools/Nextcloud/mysqldata:/var/lib/mysql
+    ports:
+      - 3306:3306
+    restart: unless-stopped```
