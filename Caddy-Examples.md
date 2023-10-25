@@ -36,9 +36,6 @@ Caddyfile
 ```
 subdomain.duckdns.org {
     reverse_proxy 127.0.0.1:8096
-    tls {
-        dns duckdns access_token
-    }
 }
 ```
 
@@ -50,9 +47,6 @@ Caddyfile
 ```
 subdomain.duckdns.org {
     reverse_proxy 127.0.0.1:8484
-    tls {
-        dns duckdns access_token
-    }
 }
 ```
 
