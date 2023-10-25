@@ -124,3 +124,57 @@ services:
       - 3306:3306
     restart: unless-stopped
 ```
+
+## Jellyseerr
+
+```
+version: '3'
+services:
+    jellyseerr:
+       image: fallenbagel/jellyseerr:latest
+       container_name: jellyseerr
+       environment:
+            - LOG_LEVEL=debug
+            - TZ=US/Chicago
+       ports:
+            - 5055:5055
+       volumes:
+            - /path/to/appdata/config:/app/config
+       restart: unless-stopped
+```
+
+## Kitchen Owl
+
+```
+version: "3"
+services:
+  front:
+    image: tombursch/kitchenowl-web:latest
+    environment:
+      - FRONT_URL=https://yoururl.com
+      # - BACK_URL=back:5000 # Optional should not be changed unless you know what youre doing
+    ports:
+      - "9090:80"
+    depends_on:
+      - back
+    networks:
+      - default
+  back:
+    image: tombursch/kitchenowl:latest
+    restart: unless-stopped
+    ports: # Optional and only needed when only hosting the http backend
+      - "9191:80"
+    networks:
+      - default
+    environment:
+      - JWT_SECRET_KEY=MYSECRETKEY?
+      - FRONT_URL=http://localhost:9090
+    volumes:
+    - kitchenowl_data:/data
+
+volumes:
+  kitchenowl_data:
+
+networks:
+  default:
+```
