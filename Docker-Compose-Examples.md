@@ -77,7 +77,6 @@ Save as docker-compose.yml
 
 ## Nextcloud
 
-
 ```
 version: '3'
 services:
@@ -85,44 +84,38 @@ services:
     image: linuxserver/nextcloud
     container_name: nextcloud
     environment:
-      - PUID=1000
-      - PGID=1000
       - TZ=America/Chicago
       - MYSQL_HOST=db
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
-      - MYSQL_PASSWORD=MYSQLPASS
+      - MYSQL_PASSWORD=PASSWORD1234!
     volumes:
 #this is where your configs and all nextcloud system files are stored
-      - /c/tools/Nextcloud/config:/config
+      - C:/Tools/Nextcloud/config:/config
 #this is where you want your files stored on nextcloud
-      - /j/Nextcloud:/data
+      - J:/Nextcloud:/data
     ports:
       - 8989:80
-    deploy:
-      resources:
-        reservations:
 #only enable if you have a nvidia 1xxx or later and want to use it to transcode
 #          devices:
 #            - driver: nvidia
 #              count: 1
 #              capabilities: [gpu]
     restart: unless-stopped
+    depends_on:
+      - db
 
   db:
-    image: mysql:latest
-    container_name: nextcloud-mysql
-    command: --default-authentication-plugin=mysql_native_password
+    image: mariadb
     environment:
-      - MYSQL_ROOT_PASSWORD=MYSQLROOTPASS
-      - MYSQL_DATABASE=nextcloud1
-      - MYSQL_USER=nextcloud1
-      - MYSQL_PASSWORD=MYSQLPASS
+      - MYSQL_ROOT_PASSWORD=PASSWORD1234!
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
+      - MYSQL_PASSWORD=PASSWORD1234!
     volumes:
-      - /c/tools/Nextcloud/mysqldata:/var/lib/mysql````
-    ports:
-      - 3306:3306
+      - C:/Tools/Nextcloud/db:/var/lib/mysql
     restart: unless-stopped
+
 ```
 
 ## Jellyseerr
