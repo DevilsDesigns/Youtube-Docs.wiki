@@ -128,7 +128,7 @@ services:
        container_name: jellyseerr
        environment:
             - LOG_LEVEL=debug
-            - TZ=US/Chicago
+            - TZ=America/Chicago
        ports:
             - 5055:5055
        volumes:
