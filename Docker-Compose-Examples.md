@@ -78,43 +78,59 @@ Save as docker-compose.yml
 ## Nextcloud
 
 ```
-version: '3'
+version: '2'
+
 services:
-  nextcloud:
-    image: linuxserver/nextcloud
-    container_name: nextcloud
+  db:
+    image: mariadb:10.6
+    restart: always
+    command: --transaction-isolation=READ-COMMITTED --log-bin=binlog --binlog-format=ROW
+    volumes:
+      - C:\Tools\Nextcloud\db:/var/lib/mysql
     environment:
-      - TZ=America/Chicago
-      - MYSQL_HOST=db
+      - MYSQL_ROOT_PASSWORD=SQLROOTPASSWORD
+      - MYSQL_PASSWORD=MYSQLPASSOWRD
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
-      - MYSQL_PASSWORD=PASSWORD1234!
-    volumes:
-#this is where your configs and all nextcloud system files are stored
-      - C:/Tools/Nextcloud/config:/config
-#this is where you want your files stored on nextcloud
-      - J:/Nextcloud:/data
+  app:
+    image: nextcloud:latest
+    restart: always
     ports:
       - 8989:80
-#only enable if you have a nvidia 1xxx or later and want to use it to transcode
-#          devices:
-#            - driver: nvidia
-#              count: 1
-#              capabilities: [gpu]
-    restart: unless-stopped
-    depends_on:
+    links:
       - db
-
-  db:
-    image: mariadb
+    volumes:
+      - J:/Nextcloud:/data
+      - J:/Nextcloud:/var/www/html
     environment:
-      - MYSQL_ROOT_PASSWORD=PASSWORD1234!
+      - MYSQL_DPASSWORD=MYSQLPASSWORD
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
-      - MYSQL_PASSWORD=PASSWORD1234!
-    volumes:
-      - C:/Tools/Nextcloud/db:/var/lib/mysql
-    restart: unless-stopped
+      - MYSQL_HOST=db
+  #ONLY REMOVE THE # FOR HWA IF YOU HAVE A GPU AND WANT TO USE MEMORIES APP INSIDE NEXTCLOUD
+#  go-vod:
+#    image: radialapps/go-vod
+#    restart: always
+#    depends_on:
+#      - app
+#    devices:
+#      - /dev/dri:/dev/dri # VA-API (omit for NVENC)
+#    environment:
+#      - NEXTCLOUD_HOST=https://NEXTCLOUD.DOMAIN.COM
+#      - NEXTCLOUD_ALLOW_INSECURE=1 # (self-signed certs or no HTTPS)
+#    volumes:
+      #this is where you want your files stored on nextcloud
+#      - J:/Nextcloud:/data
+      #this is where your configs and all nextcloud system files are stored
+#      - J:/Nextcloud:/var/www/html      
+      #only enable if you have a nvidia 1xxx or later and want to use it to transcode
+#    deploy:
+#      resources:
+#        reservations:
+#          devices:
+#          - driver: nvidia
+#            count: 1
+#            capabilities: [gpu]
 
 ```
 
