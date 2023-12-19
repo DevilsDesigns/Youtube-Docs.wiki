@@ -134,6 +134,170 @@ services:
 
 ```
 
+### Dockerfile
+
+```
+FROM nextcloud:apache
+
+RUN apt-get update \
+ && apt-get install -y \
+    cmake \
+    ffmpeg \
+    ghostscript \
+    git \
+    imagemagick \ 
+    libbz2-dev \
+    liblapack-dev \
+    libopenblas-dev \
+    libx11-dev \
+    sudo \
+    nano \
+ && apt-get clean
+
+RUN git clone https://github.com/davisking/dlib.git \
+ && cd dlib/dlib \
+ && mkdir build \
+ && cd build \
+ && cmake -DBUILD_SHARED_LIBS=ON .. \
+ && make \
+ && make install
+
+RUN git clone https://github.com/goodspb/pdlib.git /usr/src/php/ext/pdlib
+
+RUN docker-php-ext-install pdlib
+
+RUN docker-php-ext-install bz2
+
+RUN echo '12 * * * * php /var/www/html/occ face:background_job' >> /var/spool/cron/crontabs/www-data
+
+RUN echo '37 * * * * php /var/www/html/occ preview:pre-generate' >> /var/spool/cron/crontabs/www-data
+
+RUN apt update \
+  && apt install -y wget gnupg2 unzip
+
+# Enable repo and install dlib
+RUN echo "deb https://repo.delellis.com.ar bullseye bullseye" > /etc/apt/sources.list.d/20-pdlib.list \
+  && wget -qO - https://repo.delellis.com.ar/repo.gpg.key | apt-key add -
+RUN apt update \
+  && apt install -y libdlib-dev
+
+# Install pdlib extension
+RUN wget https://github.com/goodspb/pdlib/archive/master.zip \
+  && mkdir -p /usr/src/php/ext/ \
+  && unzip -d /usr/src/php/ext/ master.zip \
+  && rm master.zip
+RUN docker-php-ext-install pdlib-master
+
+# Increase memory limits
+RUN echo memory_limit=1024M > /usr/local/etc/php/conf.d/memory-limit.ini
+
+# These last lines are just for testing the extension.. You can delete them.
+RUN wget https://github.com/matiasdelellis/pdlib-min-test-suite/archive/master.zip \
+  && unzip -d /tmp/ master.zip \
+  && rm master.zip
+RUN cd /tmp/pdlib-min-test-suite-master \
+    && make
+
+RUN set -ex; \
+    \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        ffmpeg \
+        ghostscript \
+        libmagickcore-6.q16-6-extra \
+        procps \
+        smbclient \
+        supervisor \
+#       libreoffice \
+    ; \
+    rm -rf /var/lib/apt/lists/*
+
+RUN set -ex; \
+    \
+    savedAptMark="$(apt-mark showmanual)"; \
+    \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        libbz2-dev \
+        libc-client-dev \
+        libkrb5-dev \
+        libsmbclient-dev \
+    ; \
+    \
+    docker-php-ext-configure imap --with-kerberos --with-imap-ssl; \
+    docker-php-ext-install \
+        bz2 \
+        imap \
+    ; \
+    pecl install smbclient; \
+    docker-php-ext-enable smbclient; \
+    \
+# reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
+    apt-mark auto '.*' > /dev/null; \
+    apt-mark manual $savedAptMark; \
+    ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
+        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' \
+        | sort -u \
+        | xargs -r dpkg-query --search \
+        | cut -d: -f1 \
+        | sort -u \
+        | xargs -rt apt-mark manual; \
+    \
+    apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
+    rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p \
+    /var/log/supervisord \
+    /var/run/supervisord \
+;
+
+COPY supervisord.conf /
+
+ENV NEXTCLOUD_UPDATE=1
+
+CMD ["/usr/bin/supervisord", "-c", "/supervisord.conf"]
+```
+
+### nextcloud.ini
+
+```
+memory_limit = 10G
+upload_max_filesize= 10G
+post_max_size = 10G
+max_execution_time = 3600
+max_input_time = 3600
+
+```
+
+### supervisord.conf
+
+```
+[supervisord]
+nodaemon=true
+logfile=/var/log/supervisord/supervisord.log
+pidfile=/var/run/supervisord/supervisord.pid
+childlogdir=/var/log/supervisord/
+logfile_maxbytes=50MB                           ; maximum size of logfile before rotation
+logfile_backups=10                              ; number of backed up logfiles
+loglevel=error
+
+[program:apache2]
+stdout_logfile=/dev/stdout
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/stderr
+stderr_logfile_maxbytes=0
+command=apache2-foreground
+
+[program:cron]
+stdout_logfile=/dev/stdout
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/stderr
+stderr_logfile_maxbytes=0
+command=/cron.sh
+
+```
+
+
 ## Jellyseerr
 
 ```
