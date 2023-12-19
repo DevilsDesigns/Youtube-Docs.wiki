@@ -38,3 +38,6 @@
 
 ### How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP
 [![How to Reverse Proxy a Local Hosted Cloudflare + Wordpress + Caddy on a Dynamic IP](http://img.youtube.com/vi/BrIpUpz9fTQ/0.jpg)](http://www.youtube.com/watch?v=BrIpUpz9fTQ)
+
+### How to Install Nextcloud Memories on Windows with HWA NVENC for Beginners Guide
+[![How to Install Nextcloud Memories on Windows with HWA NVENC for Beginners Guide](http://img.youtube.com/vi/1UEsUucYjmE/0.jpg)](http://www.youtube.com/watch?v=1UEsUucYjmE)
