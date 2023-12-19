@@ -96,7 +96,7 @@ services:
     image: nextcloud:latest
     restart: always
     ports:
-      - 8989:80
+      - 9111:80
     links:
       - db
     volumes:
