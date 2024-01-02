@@ -107,6 +107,8 @@ services:
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
       - MYSQL_HOST=db
+#      - OVERWRITECLIURL=https://memories.mydomain.com #only enable these after you have enable your reverse proxy
+#      - OVERWRITEPROTOCOL=https #only enable these after you have enable your reverse proxy
   #ONLY REMOVE THE # FOR HWA IF YOU HAVE A GPU AND WANT TO USE MEMORIES APP INSIDE NEXTCLOUD
 #  go-vod:
 #    image: radialapps/go-vod
