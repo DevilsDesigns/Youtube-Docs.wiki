@@ -18,7 +18,7 @@ Caddyfile
 
 ```
 files.domain.com {
-    reverse_proxy 127.0.0.1:8484
+    reverse_proxy 127.0.0.1:9111
     tls {
         dns cloudflare cloudflare-api
     }
@@ -46,7 +46,7 @@ Caddyfile
 
 ```
 subdomain.duckdns.org {
-    reverse_proxy 127.0.0.1:8484
+    reverse_proxy 127.0.0.1:9111
 }
 ```
 
