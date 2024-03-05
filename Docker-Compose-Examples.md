@@ -318,6 +318,39 @@ services:
        restart: unless-stopped
 ```
 
+### Jellystat
+
+```
+version: '3'
+services:
+  jellystat-db:
+    image: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyPassword
+    volumes:
+    - C:/Tools/Jellystat/postgres-data:/var/lib/postgresql/data # Mounting the volume
+  jellystat:
+    image: cyfershepard/jellystat:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: MyPassword
+      POSTGRES_IP: jellystat-db
+      POSTGRES_PORT: 5432
+      JWT_SECRET: 'MyPassword'
+    ports:
+      - "3000:3000" #Server Port
+      - "3004:3004" #websocket port
+    volumes:
+      - C:/Tools/Jellystat/backup-data:/app/backend/backup-data # Mounting the volume
+
+    depends_on:
+      - jellystat-db
+    restart: unless-stopped
+networks:
+  default:
+```
+
 ## Kitchen Owl
 
 ```
