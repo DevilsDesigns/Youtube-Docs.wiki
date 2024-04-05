@@ -51,7 +51,12 @@ Caddyfile
 
 ```
 subdomain.duckdns.org {
+    header Strict-Transport-Security "max-age=15552000; includeSubDomains; preload"
+    redir /.well-known/carddav /remote.php/dav 301
+    redir /.well-known/caldav /remote.php/dav 301
     reverse_proxy 127.0.0.1:9111
+        header_up X-Real-IP 127.0.0.1
+        header_up X-Forward-For 127.0.0.1
 }
 ```
 
