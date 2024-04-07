@@ -93,7 +93,7 @@ services:
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
   app:
-    image: nextcloud:28.0.4
+    image: nextcloud:production
     restart: always
     ports:
       - 9111:80
@@ -139,7 +139,7 @@ services:
 ### Dockerfile
 
 ```
-FROM nextcloud:apache
+FROM nextcloud:production
 
 RUN apt-get update \
  && apt-get install -y \
