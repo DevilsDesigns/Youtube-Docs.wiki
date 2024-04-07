@@ -93,7 +93,7 @@ services:
       - MYSQL_DATABASE=nextcloud
       - MYSQL_USER=nextcloud
   app:
-    image: nextcloud:27.1.6
+    image: nextcloud:28.0.4
     restart: always
     ports:
       - 9111:80
