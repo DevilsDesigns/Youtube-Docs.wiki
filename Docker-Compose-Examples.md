@@ -140,7 +140,6 @@ services:
 
 ```
 FROM nextcloud:production
-
 RUN apt-get update \
  && apt-get install -y \
     cmake \
@@ -178,10 +177,10 @@ RUN apt update \
   && apt install -y wget gnupg2 unzip
 
 # Enable repo and install dlib
-RUN echo "deb https://repo.delellis.com.ar bullseye bullseye" > /etc/apt/sources.list.d/20-pdlib.list \
-  && wget -qO - https://repo.delellis.com.ar/repo.gpg.key | apt-key add -
-RUN apt update \
-  && apt install -y libdlib-dev
+#RUN echo "deb https://repo.delellis.com.ar bullseye bullseye" > /etc/apt/sources.list.d/20-pdlib.list \
+#  && wget -qO - https://repo.delellis.com.ar/repo.gpg.key | apt-key add -
+#RUN apt update \
+#  && apt install -y libdlib-dev
 
 # Install pdlib extension
 RUN wget https://github.com/goodspb/pdlib/archive/master.zip \
@@ -258,16 +257,12 @@ COPY supervisord.conf /
 ENV NEXTCLOUD_UPDATE=1
 
 CMD ["/usr/bin/supervisord", "-c", "/supervisord.conf"]
-```
-
-### nextcloud.ini
-
-```
-memory_limit = 10G
-upload_max_filesize= 10G
-post_max_size = 10G
-max_execution_time = 3600
-max_input_time = 3600
+FROM tensorflow/tensorflow:latest-gpu
+WORKDIR /tf-knugs  # This specifies the directory to work
+RUN pip install --upgrade pip
+RUN pip install --upgrade -r requirements.txt
+EXPOSE 3008
+ENTRYPOINT ["jupyter", "lab","--ip=0.0.0.0","--allow-root","--no-browser"]
 
 ```
 
